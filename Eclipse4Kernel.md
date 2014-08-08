@@ -65,8 +65,7 @@ The version of eclipse that come with centos 7 is too old :-(
 33. Click **OK** and **OK** to dismiss that dialog
 34. still in **Preprocessor Macros etc**
 35. Click **Providers** and select **CDT GCC Build-in Compiler Settings**
-36. uncheck **Use global provider shared between projects**
-      
+36. uncheck **Use global provider shared between projects**  
 ![](images/CDT_not_sharing.png)
 37. add `-nostdinc` to the **Command to get compiler specs**
 ![](images/CDT_nostdinc_centos7kernel.png)

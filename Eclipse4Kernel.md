@@ -1,0 +1,61 @@
+Using Eclipse CDT to navigate Linux Kernel Source
+This is based on [Eclipse guide](wiki.eclipse.org/HowTo_use_the_CDT_to_naviate_Linux_kernel_source)
+The version of eclipse that come with centos 7 is too old :-(
+
+1.  Download eclipse and install to /opt  (or any prefer location):
+Eclipse version: 4.4.0  Lunar
+eclipse-parallel-luna-R-linux-gtk-x86_64.tar.gz
+
+2.  Build centos 7 kernel
+
+    cp /boot/config-3.10.0-123.6.3.el7.x86_64 .config
+    make oldconfig
+
+3. ensure you have the right git branch
+
+    make bzImage
+
+4. Startup eclipse
+    cd /opt
+    ./eclipse
+
+5. click ** File->New->C Project**  a new window should pop up
+6. Fill in project name _centos7kernel_
+7. Fill in **Location** to kernel source tree   _.../centos7kernel/linux_3.10/_
+8. In the **Project type**:pane, scroll & click the **Makefile project** and select ** Empty Project**
+9. In the **Tool Chain**:pane, click **Linux GCC**
+10. click **Next** to go to the 2nd page and click *Advanced settings**
+11. open the **C/C++ General** selection on the left
+12. click **Preprocessor Include Paths,...Macros**
+13. click **GNU C** in the **Languages** list
+14. Click **CDT User Setting Entries**  . See picture
+
+15. Click **Add...**  and Choose **Preprocessor Macros File
+16. Add any other macros
+17. click **indexer**
+18. checkmark **Enable project specific settings** box
+19. unceck **index source files not included in the build**
+20. click **Paths and Symbols** on the left
+21. Select **Includes** and then **GNU C**
+22. Click **Add...**
+23. Click **Workspace...** then select kernel's `include` directory.
+24. Do another **Add...** and add __arch/architecture/include__
+25. click the **# Symbols** tab
+26. Click **Add...**
+27. set **NAME** to __KERNEL__
+28. set **VALUE** to `1` and click **OK**
+29. click the **Source Location **
+30 click the small triangle icon next to the project name
+31. select the **Filter(empty)** item and click **Edit Filter...**
+32. Click **Add Multiple...** and select arch/* that is to be excluded
+33. Click **OK** and **OK** to dismiss that dialog
+34. ...
+35. Click **Providers** and select **CDT GCC Build-in Compiler Settings**
+36. uncheck **Use global provder shared between projects **
+      See pic
+37 add `-nostdinc` to the **Command to get compiler specs**
+38.Check **Allocate console in the Console View **
+39. Click **OK ** on the Properties diaglog
+40. Click **Finish** on the C Project dialog
+41.  project will index
+42. 20 minutes...

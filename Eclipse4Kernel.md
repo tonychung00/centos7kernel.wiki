@@ -1,7 +1,7 @@
 # Using Eclipse CDT to navigate Linux Kernel Source
 
 This is based on [Eclipse guide](wiki.eclipse.org/HowTo_use_the_CDT_to_naviate_Linux_kernel_source)
-The version of eclipse that come with centos 7 is too old :-(
+Centos-7 does not come with eclipse :-(
 
 1.  Download eclipse and install to /opt  (or any prefer location):
 

@@ -16,3 +16,6 @@ Install dependencies:
     sudo yum install -y  ncurses-devel newt-devel numactl-devel pciutils-devel python-devel zlib-devel
 
 
+Building the kernel:
+    rpmbuild -bb --target=`uname -m` kernel.spec 2> build-err.log | tee build-out.log
+
